@@ -1,0 +1,24 @@
+<style>
+  <% @components.each do |component_data| %>
+    <% component = Component.find(component_data['component_id']) %>
+    <% if component.css_content.present? %>
+      <%= raw component.content['css_content'] %>
+    <% end %>
+  <% end %>
+</style>
+
+<% @components.each do |component_data| %>
+  <% component = Component.find(component_data['component_id']) %>
+  <% if component.content['html_content'].present? %>
+    <%= raw component.rendered_html_content(@theme, current_user) %>
+  <% end %>
+<% end %>
+
+<script>
+    <% @components.each do |component_data| %>
+      <% component = Component.find(component_data['component_id']) %>
+      <% if component.js_content.present? %>
+        <%= raw component.content['js_content'] %>
+      <% end %>
+    <% end %>
+</script>

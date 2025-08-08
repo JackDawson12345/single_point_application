@@ -1,0 +1,61 @@
+<div class="p-10">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Edit Theme</h1>
+    <div class="flex space-x-3">
+      <%= link_to 'View Theme', admin_themes_show_path(@theme), class: 'bg-blue-50 hover:bg-blue-100 text-blue-600 font-medium py-2 px-4 rounded-lg transition duration-200' %>
+      <%= link_to 'Back to Themes', admin_themes_path, class: 'bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200' %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2">
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+          <h5 class="text-lg font-semibold text-gray-900">Edit "<%= @theme.name %>"</h5>
+        </div>
+        <div class="p-6">
+          <%= render 'form' %>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-1">
+      <% if @theme.image_url.present? %>
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+          <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+            <h5 class="text-lg font-semibold text-gray-900">Current Preview</h5>
+          </div>
+          <div class="p-6 text-center">
+            <%= image_tag @theme.image_url, class: 'w-full rounded-lg shadow-sm', style: 'max-height: 200px; object-fit: cover;' %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+          <h5 class="text-lg font-semibold text-gray-900">Theme Pages</h5>
+        </div>
+        <div class="p-6">
+          <% if @theme.pages.present? %>
+            <p class="text-gray-600 mb-4">Current pages in this theme:</p>
+            <ul class="space-y-3">
+              <% @theme.pages.each do |page_name, page_data| %>
+                <li class="flex justify-between items-center">
+                  <div>
+                    <div class="font-medium text-gray-900"><%= page_name %></div>
+                    <div class="text-sm text-gray-500">/<%= page_data['slug'] %></div>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    <%= page_data['components']&.length || 0 %>
+                  </span>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="text-gray-500 italic">No pages configured yet.</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

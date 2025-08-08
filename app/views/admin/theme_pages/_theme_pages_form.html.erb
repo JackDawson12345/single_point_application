@@ -1,0 +1,53 @@
+<%= form_with(model: @theme, url: admin_theme_pages_save_path(@theme), method: :post, local: true) do |form| %>
+  <% if @theme.errors.any? %>
+    <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+      <div class="flex">
+        <svg class="w-5 h-5 text-red-400 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+        </svg>
+        <div>
+          <h4 class="text-red-800 font-medium mb-2">
+            <%= pluralize(@theme.errors.count, "error") %> prohibited this theme from being saved:
+          </h4>
+          <ul class="text-red-700 text-sm list-disc list-inside">
+            <% @theme.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Page Name Select Field -->
+  <div class="mb-6">
+    <%= form.label :page_name, "Page Name", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    <%= form.select :page_name,
+                    options_for_select([
+                                         ['Home', 'Home'],
+                                         ['About Us', 'About Us'],
+                                         ['Contact Us', 'Contact Us'],
+                                         ['Services', 'Services'],
+                                         ['Blogs', 'Blogs']
+                                       ]),
+                    { prompt: 'Select a page name' },
+                    { class: 'block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500' } %>
+  </div>
+
+  <!-- Package Type Select Field -->
+  <div class="mb-6">
+    <%= form.label :package_type, "Package Type", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    <%= form.select :package_type,
+                    options_for_select([
+                                         ['Bespoke', 'Bespoke'],
+                                         ['E-commerce', 'E-commerce']
+                                       ]),
+                    { prompt: 'Select a package type' },
+                    { class: 'block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500' } %>
+  </div>
+
+  <div class="flex space-x-3">
+    <%= form.submit "Save Theme Page", class: 'bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200' %>
+    <%= link_to 'Cancel', admin_themes_path, class: 'bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-2 px-4 rounded-lg transition duration-200' %>
+  </div>
+<% end %>
